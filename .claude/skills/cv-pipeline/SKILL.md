@@ -17,9 +17,12 @@ No gate: every job is rewritten.
   - extract every fact it states into that profile's `facts.md` and show the user the list to confirm (tick-boxes); never add anything they did not write or confirm
   - ask their exact current job title and any personal rules, and note them in `memory/CONTEXT.md` and the "Your personal rules" section of `.claude/CLAUDE.md`
   - if the user has only one CV, delete the unused example profile folder (e.g. `playbooks/profile-b/`) so it is never picked
+  - fill `memory/CONTEXT.md` and `playbooks/<profile>/README.md` (which roles this CV is for), replacing every `<placeholder>`
+  - delete the example rows in `tracker/callbacks.csv` and `tracker/cv_log.csv` (keep the header line)
+  - check `python -c "import docx"` works; if not, tell the user: `pip install -r requirements.txt` (macOS: in a venv)
   - then continue with the job ad(s) below
 - Give each job a slug, e.g. `a_<company>`.
-- Write `<slug>_jd.txt`.
+- Write `playbooks/jobs/<slug>/<slug>_jd.txt`.
 - **Pick the CV yourself** from the profiles in `playbooks/` (each `profile-*/README.md` says which roles it fits). Read the JD and choose the closer one. Start from that profile's `base_cv.txt`.
 - **In-between roles (USER, folded into the step 2 tick-box call so there's no extra wait).**
   - Ask one tab per in-between job: "Which CV for <Company>?", with one option per profile plus "Other CV (paste it)".
@@ -79,7 +82,7 @@ The orchestrator applies the auditor's fixes, builds the file and checks that it
 - Use `python3 .claude/skills/cv-pipeline/build_cv_docx.py <slug>_cv_xyz.md "<Company> Resume DD-MM.docx" 10`:
   - the file name is the company name, then "Resume", then today's date as DD-MM
   - no year and no personal name in the file name
-- Check it fits one page: `python3 .claude/skills/cv-pipeline/check_one_page.py "<file>.docx"` (Windows/macOS/Linux; uses LibreOffice or Word). On macOS you can also preview with `qlmanage -t -s 1400 -o <tmp> <file>.docx` and look at the PNG. If over one page, shorten and rebuild.
+- Check it fits one page: `python3 .claude/skills/cv-pipeline/check_one_page.py "<file>.docx"` (Windows/macOS/Linux; uses LibreOffice or Word - install LibreOffice for an exact check: libreoffice.org, or `brew install --cask libreoffice`). On Windows use `python` instead of `python3`. On macOS you can also preview with `qlmanage -t -s 1400 -o <tmp> <file>.docx` and look at the PNG. If over one page, shorten and rebuild.
 
 ## Delivery
 - Send all the .docx files at once (SendUserFile in Claude Code; in other tools, list their paths).

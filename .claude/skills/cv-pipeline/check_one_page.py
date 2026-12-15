@@ -11,7 +11,7 @@ def pages_from_pdf(pdf):
 
 def via_libreoffice(docx, tmp):
     exe = shutil.which("soffice") or shutil.which("libreoffice")
-    for p in (r"C:\Program Files\LibreOffice\program\soffice.exe", "/Applications/LibreOffice.app/Contents/MacOS/soffice"):
+    for p in (r"C:\Program Files\LibreOffice\program\soffice.exe", r"C:\Program Files (x86)\LibreOffice\program\soffice.exe", "/Applications/LibreOffice.app/Contents/MacOS/soffice"):
         if not exe and os.path.exists(p): exe = p
     if not exe: return None
     subprocess.run([exe, "--headless", "--convert-to", "pdf", "--outdir", tmp, docx], capture_output=True, timeout=120)

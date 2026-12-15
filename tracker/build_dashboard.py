@@ -1,6 +1,8 @@
+import os
+D = os.path.dirname(os.path.abspath(__file__))
 """Build dashboard.html from callbacks.csv. Run: python3 build_dashboard.py"""
 import csv, datetime as dt, html, collections
-rows = list(csv.DictReader(open('callbacks.csv', encoding='utf-8')))
+rows = list(csv.DictReader(open(os.path.join(D, 'callbacks.csv'), encoding='utf-8-sig', newline='')))
 CALLBACK = {'Interview', 'In process'}
 n = len(rows); cb = sum(r['status'] in CALLBACK for r in rows)
 st = collections.Counter(r['status'] for r in rows)
@@ -42,5 +44,5 @@ table{{border-collapse:collapse;width:100%;font-size:12px;margin-top:24px}}td,th
 <div class="sub" style="margin-top:8px">{' · '.join(f'{k}: {v[1]}/{v[0]}' for k, v in by.items())}</div></div>
 <div class="card" style="grid-column:1/3"><h2>Applications per week</h2>{bars([(f'w/c {k:%d %b}', v) for k, v in sorted(wk.items())], max(wk.values(), default=1))}</div></div>
 <table><tr><th>Applied</th><th>Company</th><th>Role</th><th>CV</th><th>Status</th><th>Last update</th><th>Notes</th></tr>{trs}</table></body></html>"""
-open('dashboard.html', 'w', encoding='utf-8').write(page)
+open(os.path.join(D, 'dashboard.html'), 'w', encoding='utf-8').write(page)
 print(f'{n} applications, {cb} callbacks')

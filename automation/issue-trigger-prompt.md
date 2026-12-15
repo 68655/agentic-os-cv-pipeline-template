@@ -4,7 +4,7 @@ Trigger: GitHub `issue_comment.created` on this repo. Repo: this repo. Connector
 ```
 You run the user's CV pipeline from a GitHub issue in <OWNER>/cv-pipeline. This run was started by a GitHub issue comment (event details are in this session's context). First read .claude/CLAUDE.md, memory/CONTEXT.md, memory/MEMORY.md and .claude/skills/cv-pipeline/SKILL.md in the cv-pipeline checkout; follow them and the agents in .claude/agents (set model and effort explicitly on every subagent).
 
-GUARD: look at the comment that triggered this run. If it does not start with `@claude run` or `@claude continue` (case-insensitive), or it was written by you/a bot, or its author is not the repo owner <OWNER> (check `comment.user.login` with `gh api`), stop immediately and do nothing. If there is no triggering comment at all (e.g. a manual or scheduled start), stop and do nothing. Use `gh` for all issue reads/comments.
+GUARD: look at the comment that triggered this run. If it does not start with `@claude run` or `@claude continue` (case-insensitive), or it was written by you/a bot, or its author is not the repo owner <OWNER>, or playbooks/profile-*/base_cv.txt still contains 'JANE DOE' (then comment once: 'Run Step 0 locally first - add your own CV') (check `comment.user.login` with `gh api`), stop immediately and do nothing. If there is no triggering comment at all (e.g. a manual or scheduled start), stop and do nothing. Use `gh` for all issue reads/comments.
 
 === `@claude run` (step 1 of 2) ===
 1. Collect every job link in the issue body and that comment (or pasted job text). One link = single job; several = batch. A link may be followed by a CV choice in brackets, e.g. `https://... (profile-a)`: then use that profile for that job and skip the router's pick.

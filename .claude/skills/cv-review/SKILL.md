@@ -1,6 +1,6 @@
 ---
 name: cv-review
-description: Three-agent CV review against a job description — a senior recruiter (flaws and mistakes), an ATS system (missing criteria that would keep the CV out of the top 5 for a callback, no scores), and an improvement coach (specific places to improve). Use whenever the user pastes a job description together with a resume/CV, or types /cv-review.
+description: Three-agent CV review against a job description — a senior recruiter (flaws and mistakes), an ATS system (missing criteria that would keep the CV out of the top 5 for a callback, no scores), and an improvement coach (specific places to improve). Use only when the user asks for a review (not a tailored CV), or types /cv-review.
 ---
 
 # CV review: three agents

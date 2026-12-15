@@ -128,3 +128,9 @@ cv-pipeline-template/
 ## 🤝 Contributing
 
 Better ATS notes, new hooks, tested setups for other agents: all welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). **Never commit real personal data.**
+
+## 🪟 Windows
+- Install [Git for Windows](https://git-scm.com/download/win) (Claude Code needs it; hooks run in Git Bash) and Python, then `pip install -r requirements.txt`.
+- Run jobs with `run.cmd <link>` or `claude "/cv-pipeline <link>"` instead of `./run.sh`. Use `python` where the docs say `python3`.
+- Optional: install LibreOffice for the exact one-page check.
+- In Codex, Gemini CLI or a plain terminal, the skill questions come as **y/n prompts one at a time** (`ask_skills.py`); in Claude Code they are tick-boxes.

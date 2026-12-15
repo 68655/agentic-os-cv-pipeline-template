@@ -7,7 +7,7 @@ if len(sys.argv) < 3:
     sys.exit("Usage: python3 build_cv_docx.py <cv_xyz.md> \"<Company> Resume DD-MM.docx\" [font size, default 10]")
 src, out = sys.argv[1], sys.argv[2]
 fs = float(sys.argv[3]) if len(sys.argv) > 3 else 10.0
-lines = open(src, encoding="utf-8").read().splitlines()
+lines = open(src, encoding="utf-8-sig").read().splitlines()
 heads = {"PROFESSIONAL SUMMARY", "WORK EXPERIENCE", "SKILLS", "CERTIFICATIONS",
          "EDUCATION", "LANGUAGES", "GDPR CONSENT"}
 

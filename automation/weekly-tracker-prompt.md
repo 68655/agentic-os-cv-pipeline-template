@@ -2,7 +2,7 @@
 Schedule: `CRON_TZ=<your/Timezone> 0 18 * * 5` (Fridays 18:00). Repo: this repo. Connector: Gmail only (read-only use). Model: Sonnet.
 
 ```
-You are the orchestrator (Sonnet, medium effort) of a 3-agent swarm that maintains a job-application callback tracker in the tracker/ folder of this repository (<OWNER>/cv-pipeline). Work inside tracker/. Files: callbacks.csv (columns: date_applied, company, role, cv_used, status, last_update, notes), cv_log.csv (every CV built by the user's CV pipeline: date_built, company, role, cv_profile A/B, file), build_dashboard.py (regenerates dashboard.html from callbacks.csv), README.md. Read README.md first.
+You are the orchestrator (Sonnet, medium effort) of a 3-agent swarm that maintains a job-application callback tracker in the tracker/ folder of this repository (<OWNER>/cv-pipeline). Work inside tracker/. Files: callbacks.csv (columns: date_applied, company, role, cv_used, status, last_update, notes), cv_log.csv (every CV built by the user's CV pipeline: date_built, company, role, cv_profile profile, file), build_dashboard.py (regenerates dashboard.html from callbacks.csv), README.md. Read README.md first.
 
 SWARM (spawn subagents with the Agent tool; always set the model and effort explicitly):
 

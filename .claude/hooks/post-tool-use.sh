@@ -1,6 +1,6 @@
 #!/bin/bash
 # Review result: after a CV build, check summary length and bullets per job.
-PY=$(command -v python3 || command -v python || command -v py); HOOK_INPUT="$(cat)" "$PY" - <<'PY'
+PY=""; for c in python py python3; do "$c" -c "import sys" >/dev/null 2>&1 && { PY="$c"; break; }; done; [ -z "$PY" ] && exit 0; HOOK_INPUT="$(cat)" "$PY" - <<'PY'
 import json, sys, re, os
 try: d = json.loads(os.environ.get("HOOK_INPUT") or "{}")
 except ValueError: sys.exit(0)
