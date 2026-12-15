@@ -66,7 +66,7 @@
 ## 🗂️ What's inside
 
 ```
-cv-pipeline-template/
+agentic-os-cv-pipeline-template/
 ├── 📘 README.md · 🤝 CONTRIBUTING.md · ⚖️ LICENSE
 ├── 🧩 AGENTS.md              same rules for Codex, Cursor, Gemini CLI…
 ├── ▶️ run.sh                 ./run.sh <job links>  (local start)
