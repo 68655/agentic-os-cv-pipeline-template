@@ -27,7 +27,9 @@
 
 ## 🚀 Quick start
 
-**⚡ Fastest start (2 minutes):** open the folder in Claude Code and paste **your CV + a job ad** (or a job link). On the first run it saves your CV as your profile, asks you to confirm the facts it found, then builds the tailored CV. 🎉
+> 🔐 **Before you add your CV:** click **Use this template → Create a new repository → Private**. Never fork (forks of public repos are public). A push-guard hook blocks pushes to public repos.
+
+**⚡ Fastest start (2 minutes):** open your private copy in Claude Code and paste **your CV + a job ad** (or a job link). On the first run it saves your CV as your profile, asks you to confirm the facts it found, then builds the tailored CV. 🎉
 
 **🧩 Codex, Gemini CLI or another local agent (no GitHub Action needed):** open the folder in that tool and paste your CV + a job ad. It reads [AGENTS.md](AGENTS.md), which points it to the same rules and steps.
 
@@ -131,6 +133,7 @@ Better ATS notes, new hooks, tested setups for other agents: all welcome. See [C
 
 ## 🪟 Windows
 - Install [Git for Windows](https://git-scm.com/download/win) (Claude Code needs it; hooks run in Git Bash) and Python, then `pip install -r requirements.txt`.
-- Run jobs with `run.cmd <link>` or `claude "/cv-pipeline <link>"` instead of `./run.sh`. Use `python` where the docs say `python3`.
+- macOS with Homebrew Python: `python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt`, and start Claude from that same terminal so `python3` is the venv one.
+- Run `run.cmd` (or `claude`), then type `/cv-pipeline` and paste your job link(s) inside Claude - links with `&` break on the cmd.exe command line. Use `python` where the docs say `python3`.
 - Optional: install LibreOffice for the exact one-page check.
 - In Codex, Gemini CLI or a plain terminal, the skill questions come as **y/n prompts one at a time** (`ask_skills.py`); in Claude Code they are tick-boxes.

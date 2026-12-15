@@ -50,6 +50,8 @@ jobs:
           # OR pay-per-use API: anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           prompt: |
             <paste the prompt from automation/issue-trigger-prompt.md>
+          claude_args: |
+            --allowedTools "Bash(gh issue comment:*),Bash(gh api:*),Bash(git add:*),Bash(git commit:*),Bash(git push origin main),Bash(pip install -r requirements.txt),Bash(python3 .claude/skills/cv-pipeline/build_cv_docx.py:*),Bash(python3 .claude/skills/cv-pipeline/check_one_page.py:*),WebFetch,WebSearch"
 ```
 Check the action's README for the current input names before you rely on this.
 

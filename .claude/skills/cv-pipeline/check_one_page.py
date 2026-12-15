@@ -14,7 +14,8 @@ def via_libreoffice(docx, tmp):
     for p in (r"C:\Program Files\LibreOffice\program\soffice.exe", r"C:\Program Files (x86)\LibreOffice\program\soffice.exe", "/Applications/LibreOffice.app/Contents/MacOS/soffice"):
         if not exe and os.path.exists(p): exe = p
     if not exe: return None
-    subprocess.run([exe, "--headless", "--convert-to", "pdf", "--outdir", tmp, docx], capture_output=True, timeout=120)
+    try: subprocess.run([exe, "--headless", "--convert-to", "pdf", "--outdir", tmp, docx], capture_output=True, timeout=120)
+    except (subprocess.TimeoutExpired, OSError): return None
     pdf = os.path.join(tmp, os.path.splitext(os.path.basename(docx))[0] + ".pdf")
     return pages_from_pdf(pdf) if os.path.exists(pdf) else None
 

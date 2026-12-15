@@ -91,7 +91,7 @@ The orchestrator applies the auditor's fixes, builds the file and checks that it
 - **USER, final review:** the user has the final say.
 - **Log every delivered CV to the callback tracker:**
   - Append one row per CV to `tracker/cv_log.csv`: date_built (YYYY-MM-DD), company, role, cv_profile (the profile folder name, e.g. profile-a), file.
-  - Commit the change and push it.
+  - Commit the change. Push only if the repo is private (the push-guard hook blocks public repos).
   - The Friday cloud task uses this file to fill `cv_used` in `callbacks.csv`.
 - End with a models line.
 

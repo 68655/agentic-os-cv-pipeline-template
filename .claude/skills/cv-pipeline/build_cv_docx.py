@@ -12,7 +12,7 @@ except ValueError: sys.exit("Font size must be a number, e.g. 10")
 if not os.path.isfile(src): sys.exit(f"CV source not found: {src}")
 if os.path.dirname(os.path.abspath(out)) and not os.path.isdir(os.path.dirname(os.path.abspath(out))): sys.exit(f"Output folder does not exist: {os.path.dirname(out)}")
 raw = open(src, encoding="utf-8-sig", errors="replace").read()
-raw = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x85\u2028\u2029]", "", raw)
+raw = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x85\u2028\u2029\ufffe\uffff]", "", raw)
 lines = [l.rstrip() for l in raw.splitlines()]
 # GDPR CONSENT / "I consent..." support is kept only for users who ask for a consent line (off by default, see CV-STRUCTURE.md).
 heads = {"PROFESSIONAL SUMMARY", "WORK EXPERIENCE", "SKILLS", "CERTIFICATIONS",
