@@ -13,7 +13,7 @@ No gate: every job is rewritten.
 
 ## 0. Setup and CV pick
 - **First run / user pasted their own CV (USER):** if the user pastes or attaches a CV, or `playbooks/profile-*/base_cv.txt` still holds the Jane Doe example, set up a profile first:
-  - save the CV as plain text in the sections PROFESSIONAL SUMMARY, WORK EXPERIENCE, EDUCATION, SKILLS, LANGUAGES, CERTIFICATIONS ("Title<TAB>MM/YYYY - MM/YYYY", company on the next line, "-" bullets) to `playbooks/profile-a/base_cv.txt` (or a new `profile-<name>/` if they have several CVs), replacing the example
+  - save the CV as plain text in the CV-STRUCTURE.md order: PROFESSIONAL SUMMARY, WORK EXPERIENCE, SKILLS (languages as a Skills line), CERTIFICATIONS, EDUCATION ("Title<TAB>MM/YYYY - MM/YYYY", company on the next line, "-" bullets) to `playbooks/profile-a/base_cv.txt` (or a new `profile-<name>/` if they have several CVs), replacing the example
   - extract every fact it states into that profile's `facts.md` and show the user the list to confirm (tick-boxes); never add anything they did not write or confirm
   - ask their exact current job title and any personal rules, and note them in `memory/CONTEXT.md` and the "Your personal rules" section of `.claude/CLAUDE.md`
   - if the user has only one CV, delete the unused example profile folder (e.g. `playbooks/profile-b/`) so it is never picked

@@ -49,3 +49,5 @@ Then offer to apply the fixes.
 
 ## 4. House rules for any rewrite
 Follow `.claude/CLAUDE.md`. Before rewriting, list the job ad's skills missing from the CV and ask the user which ones they really have; add only confirmed items.
+
+Any rewrite follows CV-STRUCTURE.md (layout, summary formula, bullets per job, one page).

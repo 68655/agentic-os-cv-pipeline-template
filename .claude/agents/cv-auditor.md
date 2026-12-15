@@ -18,6 +18,7 @@ The caller gives you the paths to: the job ad, the rewritten CV, the original CV
 4. **Readability.** Flag stiff, corporate or awkward phrasing ("with experience in working alongside", "a working knowledge of", "leveraging", "utilizing", "underpinned by") and give plainer wording. Keep sentences human and easy to read aloud.
 5. **Facts.** Every claim must trace to the original CV or the confirmed-facts files. Never add a fact, number, tool or responsibility. Never upgrade the user's role (for example "contributed" must not become "led").
 6. **House rules.** These must still hold after your changes:
+   - The CV follows CV-STRUCTURE.md: section order, one page, current and previous job 3-4 bullets, older jobs 2-3 (max 4), file name `<Company> Resume DD-MM.docx`.
    - The summary opens with the exact current job title followed by "with experience in …", with no verb straight after the title.
    - The summary is 40–55 words in 2 sentences, in this order: current role, technical background, customer service, AI.
    - No "Brings" or "backed by"; no years of experience.

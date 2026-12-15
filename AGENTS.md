@@ -15,7 +15,7 @@ Build a .docx: `python3 .claude/skills/cv-pipeline/build_cv_docx.py <cv_xyz.md> 
 
 Checks that Claude Code runs automatically as hooks - do them by hand in other tools:
 - no GDPR/consent line; no brackets in Skills lines
-- summary 40-55 words; max 4 bullets per job; one page
+- summary 40-55 words; max 4 bullets per job (current and previous job 3-4, older jobs 2-3); one page; layout in CV-STRUCTURE.md; never apply for jobs or send email for the user
 - after delivering a CV, log it in `tracker/cv_log.csv` and commit
 
 Never invent facts, numbers or dates. Always ask the user before adding a skill that is not in facts.md.

@@ -15,7 +15,7 @@ for line in text.splitlines():
     s = line.strip()
     if s and s.isupper(): section = s; continue
     # Skills and Languages lines: "Group: a, b, c" - no brackets (no levels, no sub-lists)
-    if section in ("SKILLS", "LANGUAGES") and ":" in s and "(" in s:
+    if section in ("SKILLS", "LANGUAGES") and ":" in s and ("(" in s or "[" in s):
         bad.append("brackets in Skills line: " + s[:80])
 if bad:
     print("House-rule block: " + "; ".join(bad), file=sys.stderr); sys.exit(2)

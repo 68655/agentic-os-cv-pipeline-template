@@ -8,6 +8,7 @@ if len(sys.argv) < 3:
 src, out = sys.argv[1], sys.argv[2]
 fs = float(sys.argv[3]) if len(sys.argv) > 3 else 10.0
 lines = open(src, encoding="utf-8-sig").read().splitlines()
+# GDPR CONSENT / "I consent..." support is kept only for users who ask for a consent line (off by default, see CV-STRUCTURE.md).
 heads = {"PROFESSIONAL SUMMARY", "WORK EXPERIENCE", "SKILLS", "CERTIFICATIONS",
          "EDUCATION", "LANGUAGES", "GDPR CONSENT"}
 
