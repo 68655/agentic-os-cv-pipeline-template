@@ -2,7 +2,14 @@ import os
 D = os.path.dirname(os.path.abspath(__file__))
 """Build dashboard.html from callbacks.csv. Run: python3 build_dashboard.py"""
 import csv, datetime as dt, html, collections
-rows = list(csv.DictReader(open(os.path.join(D, 'callbacks.csv'), encoding='utf-8-sig', newline='')))
+COLS = ['date_applied', 'company', 'role', 'cv_used', 'status', 'last_update', 'notes']
+def _read(enc):
+    return list(csv.DictReader(open(os.path.join(D, 'callbacks.csv'), encoding=enc, newline='')))
+try: raw = _read('utf-8-sig')
+except UnicodeDecodeError: raw = _read('cp1252')  # Excel 'CSV' on Windows
+rows = [{c: (r.get(c) or '').strip() for c in COLS} for r in raw]
+rows = [r for r in rows if any(r.values())]
+for r in rows: r['status'] = ' '.join(w.capitalize() if i == 0 else w.lower() for i, w in enumerate(r['status'].split()))
 CALLBACK = {'Interview', 'In process'}
 n = len(rows); cb = sum(r['status'] in CALLBACK for r in rows)
 st = collections.Counter(r['status'] for r in rows)
@@ -37,11 +44,11 @@ body{{font:14px system-ui,sans-serif;margin:32px;color:#1d2433;max-width:1100px}
 .grid{{display:grid;grid-template-columns:1fr 1fr;gap:24px}}.card{{border:1px solid #dde;border-radius:8px;padding:14px}}h2{{font-size:15px;margin:0 0 10px}}
 .row{{display:flex;align-items:center;gap:8px;margin:5px 0}}.k{{width:190px;font-size:13px}}.bar{{flex:1;background:#f0f2f6;height:14px;border-radius:3px}}.bar i{{display:block;height:100%;border-radius:3px}}.v{{width:60px;text-align:right;font-variant-numeric:tabular-nums}}
 table{{border-collapse:collapse;width:100%;font-size:12px;margin-top:24px}}td,th{{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}}
-</style></head><body><h1>Callback tracker</h1><div class="sub">Applications since {min((r['date_applied'] for r in rows if r.get('date_applied')), default='-')} · callback = interview or next step · updated {dt.date.today():%d %b %Y}</div>
+</style></head><body><h1>Callback tracker</h1><div class="sub">Applications since {html.escape(min((r['date_applied'] for r in rows if r['date_applied']), default='-'))} · callback = interview or next step · updated {dt.date.today():%d %b %Y}</div>
 <div class="tiles">{''.join(f'<div class="t">{k}<b>{v}</b></div>' for k, v in tiles)}</div>
-<div class="grid"><div class="card"><h2>Status</h2>{bars([(s, st[s]) for s in order], max(st.values(), default=1), lambda k: COL[k])}</div>
+<div class="grid"><div class="card"><h2>Status</h2>{bars([(s, st[s]) for s in order], max(st.values(), default=1), lambda k: COL.get(k, '#8a94a6'))}</div>
 <div class="card"><h2>Callback rate by CV</h2>{bars(rate_items, max([v for _, v in rate_items] + [1]), lab=lambda v: f'{v:.0f}%')}
-<div class="sub" style="margin-top:8px">{' · '.join(f'{k}: {v[1]}/{v[0]}' for k, v in by.items())}</div></div>
+<div class="sub" style="margin-top:8px">{' · '.join(f'{html.escape(k)}: {v[1]}/{v[0]}' for k, v in by.items())}</div></div>
 <div class="card" style="grid-column:1/3"><h2>Applications per week</h2>{bars([(f'w/c {k:%d %b}', v) for k, v in sorted(wk.items())], max(wk.values(), default=1))}</div></div>
 <table><tr><th>Applied</th><th>Company</th><th>Role</th><th>CV</th><th>Status</th><th>Last update</th><th>Notes</th></tr>{trs}</table></body></html>"""
 open(os.path.join(D, 'dashboard.html'), 'w', encoding='utf-8').write(page)

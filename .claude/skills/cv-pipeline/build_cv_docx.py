@@ -5,9 +5,15 @@ from docx.enum.text import WD_TAB_ALIGNMENT
 
 if len(sys.argv) < 3:
     sys.exit("Usage: python3 build_cv_docx.py <cv_xyz.md> \"<Company> Resume DD-MM.docx\" [font size, default 10]")
+import os, re
 src, out = sys.argv[1], sys.argv[2]
-fs = float(sys.argv[3]) if len(sys.argv) > 3 else 10.0
-lines = open(src, encoding="utf-8-sig").read().splitlines()
+try: fs = float(sys.argv[3]) if len(sys.argv) > 3 else 10.0
+except ValueError: sys.exit("Font size must be a number, e.g. 10")
+if not os.path.isfile(src): sys.exit(f"CV source not found: {src}")
+if os.path.dirname(os.path.abspath(out)) and not os.path.isdir(os.path.dirname(os.path.abspath(out))): sys.exit(f"Output folder does not exist: {os.path.dirname(out)}")
+raw = open(src, encoding="utf-8-sig", errors="replace").read()
+raw = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x85\u2028\u2029]", "", raw)
+lines = [l.rstrip() for l in raw.splitlines()]
 # GDPR CONSENT / "I consent..." support is kept only for users who ask for a consent line (off by default, see CV-STRUCTURE.md).
 heads = {"PROFESSIONAL SUMMARY", "WORK EXPERIENCE", "SKILLS", "CERTIFICATIONS",
          "EDUCATION", "LANGUAGES", "GDPR CONSENT"}
@@ -30,16 +36,18 @@ lb.paragraph_format.space_after = Pt(0)
 lb.font.size = Pt(fs)
 
 section = None
+first = True
 for i, l in enumerate(lines):
     if not l.strip():
         continue
-    if i == 0:
+    if first:
+        first = False
         r = d.add_paragraph().add_run(l)
         r.bold = True
         r.font.size = Pt(fs + 6)
         continue
-    if l in heads:
-        section = l
+    if l.strip().upper() in heads:
+        l = section = l.strip().upper()
         p = d.add_paragraph()
         p.paragraph_format.space_before = Pt(6)
         p.paragraph_format.space_after = Pt(1)
