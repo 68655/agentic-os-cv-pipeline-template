@@ -1,4 +1,4 @@
-# 🎯 cv-pipeline-template
+# Agentic OS CV Pipeline Template 🤖
 
 > **Paste a job link → get a tailored one-page CV, then track your callbacks.** An AI agent team that screens like a real ATS and recruiter, **asks before adding anything**, and aims for a believable **85–90% match**, never a padded 100%.
 
