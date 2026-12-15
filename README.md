@@ -2,9 +2,9 @@
 
 > **Paste a job link → get a tailored one-page CV, then track your callbacks.** An AI agent team that screens like a real ATS and recruiter, **asks before adding anything**, and aims for a believable **85–90% match**, never a padded 100%.
 
-![best with Claude Code](https://img.shields.io/badge/best%20with-Claude%20Code-d97757) ![license MIT](https://img.shields.io/badge/license-MIT-blue) ![target](https://img.shields.io/badge/match%20target-85--90%25-brightgreen) ![runs](https://img.shields.io/badge/runs-cloud%20%7C%20local-blue)
+![best with Claude Code](https://img.shields.io/badge/best%20with-Claude%20Code-d97757) ![license MIT](https://img.shields.io/badge/license-MIT-blue) ![target](https://img.shields.io/badge/match%20target-85--90%25-brightgreen) ![runs](https://img.shields.io/badge/runs-computer%20%7C%20phone-blue)
 
-> 💡 **Best used with Claude.** Agents, hooks, skills and the no-API-key cloud automation are Claude Code features. Other AI agents can use it through [AGENTS.md](AGENTS.md) and their own GitHub Actions (see [automation](automation/README.md)).
+> 💡 **Best used with Claude.** Agents, hooks, skills and Remote Control (run it from your phone) are Claude Code features. Other AI agents can use it through [AGENTS.md](AGENTS.md).
 
 ---
 
@@ -18,10 +18,20 @@
                                                           📊 logged in tracker/ → weekly callback dashboard
 ```
 
-1. 💬 Open an issue, comment **`@claude run`** + job link(s)
-2. ☑️ Claude posts scores + a skills checklist → tick what you really have
-3. 💬 Comment **`@claude continue`**
-4. 📄 Get your CVs + a scores table. **You review and apply yourself.**
+1. 🔗 Paste job link(s) into Claude Code, on your computer or [from your phone](#-run-it-from-your-phone-remote-control)
+2. ☑️ Tick the skills you really have (tick-boxes, one tab per job)
+3. 📄 Get your CVs + a scores table. **You review and apply yourself.**
+
+---
+
+## ⬇️ Downloads
+
+| Download | What's inside |
+|---|---|
+| 📦 [**cv-pipeline.zip**](https://github.com/68655/agentic-os-cv-pipeline-template/releases/latest/download/cv-pipeline.zip) | The full agent team: `.claude/` (agents, skills, hooks), playbooks with Jane Doe examples, memory, scripts. Unzip into a folder and open it in Claude Code. |
+| 📊 [**callback-tracker.zip**](https://github.com/68655/agentic-os-cv-pipeline-template/releases/latest/download/callback-tracker.zip) | Just the callback tracker: `tracker/` (CSV files + dashboard script) and the weekly read-only Gmail callback agent prompt. |
+
+Other ways in: the green **Code → Download ZIP** button (everything), **Use this template** (your own GitHub copy), or paste this repo's URL into Claude Code and say *"clone this and set it up"*.
 
 ---
 
@@ -31,17 +41,17 @@
 
 **⚡ Fastest start (2 minutes):** open your private copy in Claude Code and paste **your CV + a job ad** (or a job link). On the first run it saves your CV as your profile, asks you to confirm the facts it found, then builds the tailored CV. 🎉
 
-**🧩 Codex, Gemini CLI or another local agent (no GitHub Action needed):** open the folder in that tool and paste your CV + a job ad. It reads [AGENTS.md](AGENTS.md), which points it to the same rules and steps.
+**🧩 Codex, Gemini CLI or another local agent:** open the folder in that tool and paste your CV + a job ad. It reads [AGENTS.md](AGENTS.md), which points it to the same rules and steps.
 
-**🛠️ Full setup** (for the cloud automation and the tracker):
+**🛠️ Full setup** (for phone use and the tracker):
 
 1. **Use this template** (green button) → make your copy **private** (it will hold your CVs).
 2. Replace the 👩 Jane Doe examples in `playbooks/profile-a/` and `profile-b/` with your own CVs and confirmed facts.
 3. Fill in `memory/CONTEXT.md` and the "Your personal rules" section of `.claude/CLAUDE.md`.
 4. Delete the example rows in `tracker/*.csv`.
 5. Pick a run mode:
-   - 💻 **Local:** open the folder in Claude Code and paste a job ad, or run `./run.sh <job link>`
-   - ☁️ **Cloud, end to end:** set up the GitHub issue trigger → [automation/README.md](automation/README.md)
+   - 💻 **Computer:** open the folder in Claude Code and paste a job ad, or run `./run.sh <job link>`
+   - 📱 **Phone:** keep that session open with Remote Control on → [Run it from your phone](#-run-it-from-your-phone-remote-control)
 
 🧰 Building .docx files needs Python 3 + `pip install python-docx`.
 
@@ -76,7 +86,7 @@ agentic-os-cv-pipeline-template/
 │   ├── 🤖 agents/            the team above + 📚 references/
 │   ├── 🪝 hooks/             automatic guardrails
 │   └── 🧰 skills/            cv-pipeline · cv-review · jd-fetch
-├── 🚀 automation/            GitHub issue flow, cloud-task prompts, GitHub Actions guide
+├── 🚀 automation/            phone setup + weekly callback agent prompt
 ├── 🧠 memory/                CONTEXT.md (read first) + rules
 ├── 📁 playbooks/
 │   ├── 👩 profile-a/ · profile-b/   base CV + confirmed facts (Jane Doe examples)
@@ -107,7 +117,19 @@ agentic-os-cv-pipeline-template/
 | 🔎 post-tool-use | After a build: summary 40–55 words, max 4 bullets per job |
 | 🧹 stop | Reminds you to log the CV and commit |
 
-> ⚠️ **Hooks only run in Claude Code** (local sessions and cloud runs). In other AI tools, [AGENTS.md](AGENTS.md) lists the same checks as manual rules.
+> ⚠️ **Hooks only run in Claude Code**. In other AI tools, [AGENTS.md](AGENTS.md) lists the same checks as manual rules.
+
+---
+
+## 📱 Run it from your phone (Remote Control)
+
+Send job links from your phone; the work runs on your computer with your files.
+
+1. On your computer, open this folder in the **Claude desktop app** (Code tab) and type `/remote-control` (or `/rc`). In a terminal: `claude remote-control`.
+2. On your phone, open the **Claude app** → tap **Code** → open that session.
+3. **Paste your job links.** The pipeline runs on your computer: fetch the ad, pick the CV, ATS + recruiter screening, then the **skill tick-boxes appear on your phone**. Tick, and it writes, audits and builds the one-page `.docx` files, then sends them back for you to review.
+
+⚠️ Your computer must stay on and awake while it works. Nothing is ever sent or applied for you.
 
 ---
 
@@ -122,8 +144,8 @@ agentic-os-cv-pipeline-template/
 | Where | How |
 |---|---|
 | 💻 New Claude Code session | Open the folder; rules and memory load automatically |
-| ☁️ Cloud | Comment `@claude run` on an issue |
-| 🧩 Other AI agents | They read `AGENTS.md`; GitHub Actions setup in [automation](automation/README.md) |
+| 📱 Phone | Claude app → Code → your Remote Control session |
+| 🧩 Other AI agents | They read `AGENTS.md` |
 
 ---
 
