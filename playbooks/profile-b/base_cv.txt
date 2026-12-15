@@ -1,0 +1,23 @@
+JANE DOE
+City, Country | jane.doe@example.com | +00 000 000 000
+PROFESSIONAL SUMMARY
+IT Support Technician with experience in first- and second-line support for Windows, Microsoft 365 and end-user hardware, device setup and ticket handling in Jira. Previously handled first-line technical troubleshooting, combining clear, friendly customer communication with AI-assisted workflows in Microsoft Copilot.
+WORK EXPERIENCE
+Customer Support Specialist	01/2024 - Present
+Example Company, City
+- Resolve 40+ client requests per day across email and chat, keeping response times within target by using saved templates and a shared knowledge base.
+- Onboard new business accounts by verifying details and setting up profiles, cutting setup errors through a simple checklist.
+- Draft first replies with Microsoft Copilot and review them before sending, keeping answers consistent across the team.
+Technical Support Agent	06/2022 - 12/2023
+Sample Ltd, City
+- Diagnosed and fixed software and hardware issues for end users, escalating complex cases with clear notes.
+- Wrote short how-to guides for recurring issues, cutting repeat tickets for password and printer problems.
+SKILLS
+Support: Ticketing, CRM, Client Onboarding, Escalation Handling
+AI and Tools: Microsoft Copilot, Microsoft 365, Excel, Jira
+Languages: English C2, Spanish B1
+CERTIFICATIONS
+Microsoft 365 Certified: Fundamentals (MS-900)
+EDUCATION
+BSc Business Administration	10/2019 - 06/2022
+Example University, City | GPA 4.0/5.0
